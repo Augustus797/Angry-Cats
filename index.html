@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Angry Cats</title>
+<style>html,body{margin:0;height:100%;background:#222;color:#fff;font-family:Arial,sans-serif}#msg{position:absolute;top:10px;left:10px}</style>
+<script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script></head>
+<body><div id="msg">Loading Angry Cats... (click the game once to use the keyboard)</div>
+<script type="module">
+  const here = location.pathname.replace(/[^/]*$/, "");
+  const jar = "/app" + here + "AngryCats.jar";
+  try {
+    await cheerpjInit();
+    cheerpjCreateDisplay(Math.max(window.innerWidth, 820), Math.max(window.innerHeight, 660));
+    document.getElementById("msg").style.display = "none";
+    await cheerpjRunMain("Main", jar);
+  } catch (e) {
+    document.getElementById("msg").textContent = "Could not start the game: " + e;
+  }
+</script></body></html>
